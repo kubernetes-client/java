@@ -47,12 +47,13 @@ class DefaultControllerTest {
 
   private final int stepCooldownIntervalInMillis = 500;
 
-  private void cooldown() {
-    try {
-      Thread.sleep(stepCooldownIntervalInMillis);
-    } catch (InterruptedException e) {
-      e.printStackTrace();
-    }
+  /**
+   * Asserts that the reconciler does not run within the cooldown interval. The latch is released
+   * by the reconciler, so a timed tryAcquire waits on synchronization instead of sleeping, and
+   * fails as soon as the reconciler runs.
+   */
+  private void assertNotReconciledWithinCooldown(Semaphore latch) throws InterruptedException {
+    assertThat(latch.tryAcquire(stepCooldownIntervalInMillis, TimeUnit.MILLISECONDS)).isFalse();
   }
 
   @BeforeEach
@@ -86,9 +87,7 @@ class DefaultControllerTest {
 
     // emit an event when the controller hasn't started
     workQueue.add(request1);
-    // I don't love sleeping here, but we're waiting for something we don't expect
-    // to happen, so there's no good way to do it other than sleep (that I can think of)
-    cooldown();
+    assertNotReconciledWithinCooldown(latch);
     verify(mockReconciler, times(0)).reconcile(request1);
 
     controllerThead.submit(testController::run);
@@ -97,11 +96,20 @@ class DefaultControllerTest {
 
     testController.shutdown();
     Request request2 = new Request("test2");
+    // lenient: this stub only runs if the controller wrongly reconciles after shutdown
+    lenient()
+        .when(mockReconciler.reconcile(request2))
+        .thenAnswer(
+            new Answer() {
+              public Object answer(InvocationOnMock invocation) {
+                latch.release();
+                return new Result(false);
+              }
+            });
 
     // emit an event after the controller has shutdown
     workQueue.add(request2);
-    // as above wrt sleep
-    cooldown();
+    assertNotReconciledWithinCooldown(latch);
     verify(mockReconciler, times(0)).reconcile(request2);
   }
 
@@ -133,8 +141,7 @@ class DefaultControllerTest {
 
     // emit an event when the controller hasn't been ready
     workQueue.add(request1);
-    // As above wrt sleep
-    cooldown();
+    assertNotReconciledWithinCooldown(latch);
 
     verify(mockReconciler, times(0)).reconcile(request1);
 
