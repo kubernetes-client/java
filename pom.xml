@@ -74,7 +74,6 @@
     <prometheus.client.version>0.16.0</prometheus.client.version>
     <reflections.version>0.10.2</reflections.version>
     <aws.sdk.version>2.60.0</aws.sdk.version>
-    <google.auth.version>1.59.0</google.auth.version>
     <jose4j.version>0.9.7</jose4j.version>
     <jetbrains.annotations.version>26.1.0</jetbrains.annotations.version>
     <logback.version>1.6.8</logback.version>
@@ -92,7 +91,6 @@
     optional dependencies here to manage them in a single location. -->
     <prometheus.client.optional>true</prometheus.client.optional>
     <software.amazon.awssdk.sts.optional>true</software.amazon.awssdk.sts.optional>
-    <com.google.auth.google-auth-library-oauth2-http.optional>true</com.google.auth.google-auth-library-oauth2-http.optional>
     <org.springframework.boot.spring-boot-actuator.optional>true</org.springframework.boot.spring-boot-actuator.optional>
 
     <e2e.skip>true</e2e.skip>
@@ -328,11 +326,6 @@
         <groupId>com.google.code.findbugs</groupId>
         <artifactId>jsr305</artifactId>
         <version>${jsr305.version}</version>
-      </dependency>
-      <dependency>
-        <groupId>com.google.auth</groupId>
-        <artifactId>google-auth-library-oauth2-http</artifactId>
-        <version>${google.auth.version}</version>
       </dependency>
       <dependency>
         <groupId>org.jetbrains</groupId>

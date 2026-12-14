@@ -16,6 +16,12 @@ See the wiki page and documentation [here](https://github.com/kubernetes-client/
 - [Client Versioning and Compatibility](https://github.com/kubernetes-client/java/wiki/2.-Versioning-and-Compatibility)
 - [Code Examples](https://github.com/kubernetes-client/java/wiki/3.-Code-Examples)
 
+### GKE authentication
+
+The legacy kubeconfig `auth-provider: gcp` authenticator is no longer supported.
+Use the [GKE auth plugin](https://cloud.google.com/kubernetes-engine/docs/how-to/cluster-access-for-kubectl#install_plugin)
+(`gke-gcloud-auth-plugin`) with kubeconfig `exec` credentials instead.
+
 ### Exec credential plugin policy
 
 Kubeconfig `exec` credential plugins start local processes. Only load trusted kubeconfigs with the

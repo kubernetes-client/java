@@ -14,24 +14,16 @@ package io.kubernetes.client.util;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.google.auth.oauth2.AccessToken;
-import com.google.auth.oauth2.GoogleCredentials;
 import io.kubernetes.client.util.authenticators.Authenticator;
-import io.kubernetes.client.util.authenticators.GCPAuthenticator;
-import java.io.ByteArrayInputStream;
 import java.io.FileReader;
 import java.io.IOException;
-import java.io.Reader;
 import java.io.StringReader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.sql.Date;
-import java.time.Instant;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
-import org.mockito.Mockito;
 
 /** Tests for the KubeConfigConfig helper class */
 class KubeConfigTest {
@@ -72,143 +64,6 @@ class KubeConfigTest {
     assertThat(token).isEqualTo(config.getCredentials().get(KubeConfig.CRED_TOKEN_KEY));
   }
 
-  public static String GCP_CONFIG =
-      "apiVersion: v1\n"
-          + "contexts:\n"
-          + "- context:\n"
-          + "    user: gke-cluster\n"
-          + "  name: foo-context\n"
-          + "current-context: foo-context\n"
-          + "users:\n"
-          + "- name: gke-cluster\n"
-          + "  user:\n"
-          + "    auth-provider:\n"
-          + "      config:\n"
-          + "        access-token: fake-token\n"
-          + "        cmd-args: config config-helper --format=json\n"
-          + "        cmd-path: /usr/lib/google-cloud-sdk/bin/gcloud\n"
-          + "        expiry: 2117-06-22T18:27:02Z\n"
-          + "        expiry-key: '{.credential.token_expiry}'\n"
-          + "        token-key: '{.credential.access_token}'\n"
-          + "      name: gcp\n";
-
-  @Test
-  void gcpAuthProvider(@TempDir Path tempDir) throws Exception {
-    KubeConfig.registerAuthenticator(new GCPAuthenticator());
-
-    Path config = Files.createTempFile(tempDir, "config", null);
-    Files.writeString(config, GCP_CONFIG);
-
-    try (Reader reader = new FileReader(config.toFile())) {
-      KubeConfig kc = KubeConfig.loadKubeConfig(reader);
-      assertThat(kc.getCredentials()).containsEntry(KubeConfig.CRED_TOKEN_KEY, "fake-token");
-    }
-  }
-
-  private static String GCP_TEST_DATE_STRING =
-      "apiVersion: v1\n"
-          + "contexts:\n"
-          + "- context:\n"
-          + "    user: gke-cluster\n"
-          + "  name: foo-context\n"
-          + "current-context: foo-context\n"
-          + "users:\n"
-          + "- name: gke-cluster\n"
-          + "  user:\n"
-          + "    auth-provider:\n"
-          + "      config:\n"
-          + "        access-token: fake-token\n"
-          + "        cmd-args: config config-helper --format=json\n"
-          + "        cmd-path: /usr/lib/google-cloud-sdk/bin/gcloud\n"
-          + "        expiry: \"2117-06-22T18:27:02Z\"\n"
-          + "        expiry-key: '{.credential.token_expiry}'\n"
-          + "        token-key: '{.credential.access_token}'\n"
-          + "      name: gcp\n";
-
-  @Test
-  void gcpAuthProviderStringDate(@TempDir Path tempDir) throws IOException {
-    KubeConfig.registerAuthenticator(new GCPAuthenticator());
-
-    Path config = Files.createTempFile(tempDir, "config", null);
-    Files.writeString(config, GCP_TEST_DATE_STRING);
-
-    try (Reader reader = new FileReader(config.toFile())) {
-      KubeConfig kc = KubeConfig.loadKubeConfig(reader);
-      assertThat(kc.getCredentials()).containsEntry(KubeConfig.CRED_TOKEN_KEY, "fake-token");
-    }
-  }
-
-  @Test
-  void gcpAuthProviderExpiredTokenWithinGCloud() throws Exception {
-    String gcpConfigExpiredToken =
-        "apiVersion: v1\n"
-            + "contexts:\n"
-            + "- context:\n"
-            + "    user: gke-cluster\n"
-            + "  name: foo-context\n"
-            + "current-context: foo-context\n"
-            + "users:\n"
-            + "- name: gke-cluster\n"
-            + "  user:\n"
-            + "    auth-provider:\n"
-            + "      config:\n"
-            + "        access-token: fake-token\n"
-            + "        cmd-args: config config-helper --format=json\n"
-            + "        cmd-path: /usr/lib/google-cloud-sdk/bin/gcloud\n"
-            + "        expiry: 1970-01-01T00:00:00Z\n"
-            + "        expiry-key: '{.credential.token_expiry}'\n"
-            + "        token-key: '{.credential.access_token}'\n"
-            + "      name: gcp";
-    String fakeExecResult =
-        "{\n"
-            + "  \"credential\": {\n"
-            + "    \"access_token\": \"new-fake-token\",\n"
-            + "    \"id_token\": \"id-fake-token\",\n"
-            + "    \"token_expiry\": \"2121-08-05T02:30:24Z\"\n"
-            + "  }\n"
-            + "}";
-    ProcessBuilder mockPB = Mockito.mock(ProcessBuilder.class, Mockito.RETURNS_DEEP_STUBS);
-    Process mockProcess = Mockito.mock(Process.class);
-    Mockito.when(mockProcess.exitValue()).thenReturn(0);
-    Mockito.when(mockProcess.getInputStream())
-        .thenReturn(new ByteArrayInputStream(fakeExecResult.getBytes(StandardCharsets.UTF_8)));
-    Mockito.when(mockPB.command(Mockito.anyList()).start()).thenReturn(mockProcess);
-
-    KubeConfig.registerAuthenticator(new GCPAuthenticator(mockPB, null));
-    KubeConfig kc = KubeConfig.loadKubeConfig(new StringReader(gcpConfigExpiredToken));
-    assertThat(kc.getCredentials()).containsEntry(KubeConfig.CRED_TOKEN_KEY, "new-fake-token");
-  }
-
-  @Test
-  void gcpAuthProviderExpiredTokenWithoutGCloud() {
-    String gcpConfigExpiredToken =
-        "apiVersion: v1\n"
-            + "contexts:\n"
-            + "- context:\n"
-            + "    user: gke-cluster\n"
-            + "  name: foo-context\n"
-            + "current-context: foo-context\n"
-            + "users:\n"
-            + "- name: gke-cluster\n"
-            + "  user:\n"
-            + "    auth-provider:\n"
-            + "      config:\n"
-            + "        access-token: fake-token\n"
-            + "        expiry: 1970-01-01T00:00:00Z\n"
-            + "      name: gcp";
-
-    String fakeToken = "new-fake-token";
-    String fakeTokenExpiry = "2121-08-05T02:30:24Z";
-
-    GoogleCredentials mockGC = Mockito.mock(GoogleCredentials.class);
-    Mockito.when(mockGC.getAccessToken())
-        .thenReturn(new AccessToken(fakeToken, Date.from(Instant.parse(fakeTokenExpiry))));
-
-    KubeConfig.registerAuthenticator(new GCPAuthenticator(null, mockGC));
-    KubeConfig kc = KubeConfig.loadKubeConfig(new StringReader(gcpConfigExpiredToken));
-    assertThat(kc.getCredentials()).containsEntry(KubeConfig.CRED_TOKEN_KEY, fakeToken);
-  }
-
   @Test
   void namespace() {
     KubeConfig config = KubeConfig.loadKubeConfig(new StringReader(KUBECONFIG_TOKEN));
@@ -217,7 +72,7 @@ class KubeConfigTest {
 
   @Test
   void nullNamespace() {
-    KubeConfig config = KubeConfig.loadKubeConfig(new StringReader(GCP_CONFIG));
+    KubeConfig config = KubeConfig.loadKubeConfig(new StringReader(KUBECONFIG_FAKE));
     assertThat(config.getNamespace()).isNull();
   }
 
