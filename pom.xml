@@ -50,7 +50,7 @@
     <snakeyaml.version>2.7</snakeyaml.version>
     <slf4j.version>2.0.20</slf4j.version>
     <caffeine.version>3.0.0</caffeine.version>
-    <protobuf.version>4.36.2</protobuf.version>
+    <protobuf.version>4.37.0</protobuf.version>
     <junit-jupiter.version>6.1.3</junit-jupiter.version>
     <junit-platform.version>6.1.3</junit-platform.version>
     <junit-jupiter-params.version>${junit-jupiter.version}</junit-jupiter-params.version>
@@ -73,8 +73,8 @@
     <spring.version>7.1.0</spring.version>
     <prometheus.client.version>0.16.0</prometheus.client.version>
     <reflections.version>0.10.2</reflections.version>
-    <aws.sdk.version>2.60.0</aws.sdk.version>
-    <google.auth.version>1.59.0</google.auth.version>
+    <aws.sdk.version>2.60.4</aws.sdk.version>
+    <google.auth.version>1.60.0</google.auth.version>
     <jose4j.version>0.9.7</jose4j.version>
     <jetbrains.annotations.version>26.1.0</jetbrains.annotations.version>
     <logback.version>1.6.8</logback.version>
@@ -564,7 +564,7 @@
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-surefire-plugin</artifactId>
-          <version>3.6.1</version>
+          <version>3.7.0</version>
           <configuration>
             <trimStackTrace>false</trimStackTrace> <!-- SUREFIRE-1226 workaround -->
           </configuration>
