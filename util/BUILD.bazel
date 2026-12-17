@@ -9,7 +9,6 @@ java_library(
     deps = [
         "//kubernetes:client-java-api",
         "//proto:client-java-proto",
-        "@maven//:com_google_auth_google_auth_library_oauth2_http",
         "@maven//:com_google_code_gson_gson",
         "@maven//:com_google_protobuf_protobuf_java",
         "@maven//:com_squareup_okhttp3_okhttp_jvm",
@@ -44,7 +43,6 @@ java_test_suite(
     deps = [
         ":client-java",
         "//kubernetes:client-java-api",
-        "@maven//:com_google_auth_google_auth_library_oauth2_http",
         "@maven//:com_google_code_gson_gson",
         "@maven//:com_squareup_okhttp3_okhttp_jvm",
         "@maven//:com_squareup_okio_okio_jvm",

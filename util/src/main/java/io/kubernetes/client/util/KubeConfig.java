@@ -18,7 +18,6 @@ import com.google.gson.JsonParseException;
 import com.google.gson.JsonParser;
 import io.kubernetes.client.persister.ConfigPersister;
 import io.kubernetes.client.util.authenticators.Authenticator;
-import io.kubernetes.client.util.authenticators.GCPAuthenticator;
 import io.kubernetes.client.util.authenticators.OpenIDConnectAuthenticator;
 import java.io.File;
 import java.io.IOException;
@@ -78,7 +77,6 @@ public class KubeConfig {
   }
 
   static {
-    registerAuthenticator(new GCPAuthenticator());
     registerAuthenticator(new OpenIDConnectAuthenticator());
   }
 
