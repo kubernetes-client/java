@@ -42,12 +42,12 @@ maven.install(
         "org.slf4j:slf4j-api:2.0.20",
         "org.bouncycastle:bcpkix-jdk18on:1.87",
         "org.bouncycastle:bcprov-jdk18on:1.87",
-        "software.amazon.awssdk:sts:2.61.0",
-        "software.amazon.awssdk:auth:2.61.0",
-        "software.amazon.awssdk:http-auth-aws:2.61.0",
-        "software.amazon.awssdk:http-auth-spi:2.61.0",
-        "software.amazon.awssdk:http-client-spi:2.61.0",
-        "software.amazon.awssdk:utils:2.61.0",
+        "software.amazon.awssdk:sts:2.61.3",
+        "software.amazon.awssdk:auth:2.61.3",
+        "software.amazon.awssdk:http-auth-aws:2.61.3",
+        "software.amazon.awssdk:http-auth-spi:2.61.3",
+        "software.amazon.awssdk:http-client-spi:2.61.3",
+        "software.amazon.awssdk:utils:2.61.3",
         "com.google.protobuf:protobuf-java:4.37.0",
         "org.bitbucket.b_c:jose4j:0.9.7",
         "com.bucket4j:bucket4j-core:8.10.1",
@@ -62,7 +62,7 @@ maven.install(
         "com.squareup.okhttp3:logging-interceptor:5.5.1",
         "io.swagger:swagger-annotations:1.6.17",
         "jakarta.annotation:jakarta.annotation-api:3.0.0",
-        "com.google.auth:google-auth-library-oauth2-http:1.60.0",
+        "com.google.auth:google-auth-library-oauth2-http:1.61.0",
         "org.jetbrains:annotations:26.1.0",
         "org.reflections:reflections:0.10.2",
         "com.squareup.okhttp3:okhttp-jvm:5.5.1",
@@ -70,15 +70,15 @@ maven.install(
         "com.squareup.okio:okio-jvm:3.18.2",
         "com.flipkart.zjsonpatch:zjsonpatch:0.4.16",
         # ---- spring (Java 17+ modules) ----
-        "org.springframework:spring-core:7.1.0",
-        "org.springframework:spring-aop:7.1.0",
-        "org.springframework:spring-beans:7.1.0",
-        "org.springframework:spring-context:7.1.0",
-        "org.springframework:spring-expression:7.1.0",
-        "org.springframework:spring-test:7.1.0",
+        "org.springframework:spring-core:7.1.1",
+        "org.springframework:spring-aop:7.1.1",
+        "org.springframework:spring-beans:7.1.1",
+        "org.springframework:spring-context:7.1.1",
+        "org.springframework:spring-expression:7.1.1",
+        "org.springframework:spring-test:7.1.1",
         # ---- test ----
-        "ch.qos.logback:logback-classic:1.6.8",
-        "ch.qos.logback:logback-core:1.6.8",
+        "ch.qos.logback:logback-classic:1.6.10",
+        "ch.qos.logback:logback-core:1.6.10",
         "org.junit.jupiter:junit-jupiter-api:6.1.3",
         "org.junit.jupiter:junit-jupiter-engine:6.1.3",
         "org.junit.jupiter:junit-jupiter-params:6.1.3",
@@ -90,7 +90,7 @@ maven.install(
         "org.mockito:mockito-junit-jupiter:5.25.0",
         "uk.org.webcompere:system-stubs-jupiter:2.1.8",
         "uk.org.webcompere:system-stubs-core:2.1.8",
-        "org.wiremock:wiremock:3.13.2",
+        "org.wiremock:wiremock:3.13.3",
         "org.assertj:assertj-core:3.27.7",
         "org.awaitility:awaitility:4.4.0",
     ],
@@ -102,8 +102,8 @@ maven.install(
     lock_file = "//:maven_install.json",
 )
 
-# Spring Boot 4.2.0 artifacts declared with exclusions to keep
-# spring-framework pinned to 7.1.0.
+# Spring Boot 4.2.1 artifacts declared with exclusions to keep
+# spring-framework pinned to 7.1.1.
 _SPRING_FRAMEWORK_EXCLUSIONS = [
     "org.springframework:spring-core",
     "org.springframework:spring-aop",
@@ -116,28 +116,28 @@ _SPRING_FRAMEWORK_EXCLUSIONS = [
 maven.artifact(
     artifact = "spring-boot",
     group = "org.springframework.boot",
-    version = "4.2.0",
+    version = "4.2.1",
     exclusions = _SPRING_FRAMEWORK_EXCLUSIONS,
 )
 
 maven.artifact(
     artifact = "spring-boot-autoconfigure",
     group = "org.springframework.boot",
-    version = "4.2.0",
+    version = "4.2.1",
     exclusions = _SPRING_FRAMEWORK_EXCLUSIONS,
 )
 
 maven.artifact(
     artifact = "spring-boot-actuator",
     group = "org.springframework.boot",
-    version = "4.2.0",
+    version = "4.2.1",
     exclusions = _SPRING_FRAMEWORK_EXCLUSIONS,
 )
 
 maven.artifact(
     artifact = "spring-boot-test",
     group = "org.springframework.boot",
-    version = "4.2.0",
+    version = "4.2.1",
     exclusions = _SPRING_FRAMEWORK_EXCLUSIONS,
 )
 
