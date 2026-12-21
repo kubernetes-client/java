@@ -1132,7 +1132,7 @@ public class GenericKubernetesApi<
             this.apiVersion,
             this.resourcePlural,
             name)
-                // TODO: fill/convert the option
+                .body(deleteOptions)
                 .buildCall(null);
   }
 
