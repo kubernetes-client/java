@@ -72,11 +72,6 @@
             <artifactId>jose4j</artifactId>
         </dependency>
         <dependency>
-            <groupId>com.google.auth</groupId>
-            <artifactId>google-auth-library-oauth2-http</artifactId>
-            <optional>${com.google.auth.google-auth-library-oauth2-http.optional}</optional>
-        </dependency>
-        <dependency>
             <groupId>software.amazon.awssdk</groupId>
             <artifactId>sts</artifactId>
             <optional>${software.amazon.awssdk.sts.optional}</optional>
