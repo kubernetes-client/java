@@ -5,6 +5,9 @@ updates:
     schedule:
       interval: "daily"
       time: "02:00"
+    # Cooldowns apply only to version updates, not security updates.
+    cooldown:
+      default-days: 7
     groups:
       maven-dependencies:
         patterns:
@@ -14,6 +17,9 @@ updates:
     schedule:
       interval: "daily"
       time: "03:00"
+    # Cooldowns apply only to version updates, not security updates.
+    cooldown:
+      default-days: 7
     groups:
       github-actions:
         patterns:
