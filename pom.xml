@@ -73,13 +73,13 @@
     <spring.version>7.1.1</spring.version>
     <prometheus.client.version>0.16.0</prometheus.client.version>
     <reflections.version>0.10.2</reflections.version>
-    <aws.sdk.version>2.61.4</aws.sdk.version>
+    <aws.sdk.version>2.61.7</aws.sdk.version>
     <google.auth.version>1.61.0</google.auth.version>
     <jose4j.version>0.9.7</jose4j.version>
     <jetbrains.annotations.version>26.1.0</jetbrains.annotations.version>
     <logback.version>1.6.10</logback.version>
     <mockito.version>5.25.0</mockito.version>
-    <okio.version>3.18.2</okio.version>
+    <okio.version>3.19.0</okio.version>
     <assertj.version>3.27.7</assertj.version>
     <awaitility.version>4.4.1</awaitility.version>
     <system-stubs.version>2.1.8</system-stubs.version>
@@ -582,7 +582,7 @@
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-enforcer-plugin</artifactId>
-          <version>3.7.0</version>
+          <version>3.8.0</version>
         </plugin>
         <plugin>
           <groupId>org.sonatype.central</groupId>
