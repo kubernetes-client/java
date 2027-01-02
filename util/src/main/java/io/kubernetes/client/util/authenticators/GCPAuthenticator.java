@@ -76,6 +76,9 @@ public class GCPAuthenticator implements Authenticator {
   @Override
   public boolean isExpired(Map<String, Object> config) {
     Object expiryObj = config.get(EXPIRY);
+    if (expiryObj == null) {
+      return true;
+    }
     Instant expiry = null;
     if (expiryObj instanceof Date) {
       expiry = ((Date) expiryObj).toInstant();
