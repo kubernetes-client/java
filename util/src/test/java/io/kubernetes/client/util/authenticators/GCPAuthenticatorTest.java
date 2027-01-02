@@ -197,4 +197,23 @@ class GCPAuthenticatorTest {
     assertThat(result).containsEntry(GCPAuthenticator.ACCESS_TOKEN, fakeToken);
     assertThat(result).containsEntry(GCPAuthenticator.EXPIRY, fakeTokenExpiryDate);
   }
+
+  @Test
+  void isExpiredWhenExpiryMissing() {
+    assertThat(gcpAuthenticator.isExpired(new HashMap<>())).isTrue();
+  }
+
+  @Test
+  void isExpiredWhenExpiryInFuture() {
+    Map<String, Object> config = new HashMap<>();
+    config.put(GCPAuthenticator.EXPIRY, Instant.now().plusSeconds(3600));
+    assertThat(gcpAuthenticator.isExpired(config)).isFalse();
+  }
+
+  @Test
+  void isExpiredWhenExpiryInPast() {
+    Map<String, Object> config = new HashMap<>();
+    config.put(GCPAuthenticator.EXPIRY, Instant.now().minusSeconds(60));
+    assertThat(gcpAuthenticator.isExpired(config)).isTrue();
+  }
 }
